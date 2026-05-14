@@ -4,8 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, Box, Code, Layers, Save, Play, ChevronRight, FileCode } from "lucide-react";
-import { ThreeViewer } from "@/components/ThreeViewer";
-import { CodeEditor } from "@/components/CodeEditor";
+import ThreeViewer from "@/components/ThreeViewer";
+import CodeEditor from "@/components/CodeEditor";
 import { generateSCAD } from "@/lib/vinjo-engine";
 
 export default function ProjectPage() {
@@ -137,7 +137,7 @@ export default function ProjectPage() {
               <div className="flex-1 animate-in slide-in-from-right duration-500">
                 <CodeEditor
                   code={parts[selectedPartIndex].code}
-                  onChange={handleCodeChange}
+                  onSave={handleCodeChange}
                 />
               </div>
             )}

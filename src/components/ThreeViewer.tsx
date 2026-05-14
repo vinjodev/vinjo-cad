@@ -18,7 +18,7 @@ function ModelMock({ color = "#007AFF", position = [0, 0, 0], scale = [1, 1, 1] 
   );
 }
 
-export function ThreeViewer({ assembly = false, partsCount = 1 }: ThreeViewerProps) {
+export default function ThreeViewer({ assembly = false, partsCount = 1 }: ThreeViewerProps) {
   return (
     <div className="w-full h-full bg-zinc-100 dark:bg-zinc-900 rounded-2xl overflow-hidden border border-border relative">
       <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">

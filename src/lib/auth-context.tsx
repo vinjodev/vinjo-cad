@@ -1,6 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
+import { useSession, signIn as nextAuthSignIn, signOut as nextAuthSignOut, SessionProvider } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
 interface User {
@@ -13,54 +14,57 @@ interface User {
 interface AuthContextType {
   user: User | null;
   signIn: () => Promise<void>;
-  signOut: () => void;
+  signOut: () => Promise<void>;
   isLoading: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
+function AuthWrapper({ children }: { children: React.ReactNode }) {
+  const { data: session, status } = useSession();
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
   useEffect(() => {
-    // Check for mock user in local storage
-    const storedUser = localStorage.getItem("vinjo_mock_user");
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
+    if (status === "authenticated" && session?.user) {
+      setUser({
+        id: (session.user as any).id || session.user.email,
+        name: session.user.name || "",
+        email: session.user.email || "",
+        image: session.user.image || undefined,
+      });
+    } else {
+      setUser(null);
     }
-    setIsLoading(false);
-  }, []);
+  }, [session, status]);
 
   const signIn = async () => {
-    setIsLoading(true);
-    // Simulate Google OAuth delay
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    const mockUser = {
-      id: "user_123",
-      name: "Alex Designer",
-      email: "alex@example.com",
-      image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex",
-    };
-
-    setUser(mockUser);
-    localStorage.setItem("vinjo_mock_user", JSON.stringify(mockUser));
-    setIsLoading(false);
-    router.push("/dashboard");
+    await nextAuthSignIn("google", { callbackUrl: "/dashboard" });
   };
 
-  const signOut = () => {
-    setUser(null);
-    localStorage.removeItem("vinjo_mock_user");
-    router.push("/");
+  const signOut = async () => {
+    await nextAuthSignOut({ callbackUrl: "/" });
   };
 
   return (
-    <AuthContext.Provider value={{ user, signIn, signOut, isLoading }}>
+    <AuthContext.Provider value={{
+      user,
+      signIn,
+      signOut,
+      isLoading: status === "loading"
+    }}>
       {children}
     </AuthContext.Provider>
+  );
+}
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  return (
+    <SessionProvider>
+      <AuthWrapper>
+        {children}
+      </AuthWrapper>
+    </SessionProvider>
   );
 }
 

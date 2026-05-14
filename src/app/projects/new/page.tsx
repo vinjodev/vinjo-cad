@@ -11,13 +11,15 @@ export default function NewProjectPage() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [currentPartIndex, setCurrentPartIndex] = useState(-1);
   const [parts, setParts] = useState<ModelPart[]>([]);
+  const [projectName, setProjectName] = useState("");
   const router = useRouter();
 
   const handleCreate = async () => {
     if (!prompt.trim()) return;
 
     setIsProcessing(true);
-    const { name, parts: partNames } = analyzePrompt(prompt);
+    const { name, parts: partNames } = await analyzePrompt(prompt);
+    setProjectName(name);
 
     const initialParts: ModelPart[] = partNames.map((p, i) => ({
       id: `part_${i}`,
@@ -38,12 +40,12 @@ export default function NewProjectPage() {
         newParts[currentPartIndex].status = "Generating";
         setParts(newParts);
 
-        // Simulate AI generation time
-        await new Promise(resolve => setTimeout(resolve, 2000));
+        // Actual AI generation
+        const code = await generateSCAD(newParts[currentPartIndex].name, prompt);
 
         // Mark as Ready
         newParts[currentPartIndex].status = "Ready";
-        newParts[currentPartIndex].code = generateSCAD(newParts[currentPartIndex].name);
+        newParts[currentPartIndex].code = code;
         setParts(newParts);
 
         // Move to next part
@@ -51,8 +53,22 @@ export default function NewProjectPage() {
           setCurrentPartIndex(currentPartIndex + 1);
         } else {
           // Finished all parts
+          // Save project to local storage (mock database)
+          const newProject = {
+            id: `proj_${Date.now()}`,
+            name: projectName,
+            description: prompt,
+            status: "Ready for Review",
+            updatedAt: "Just now",
+            modelCount: parts.length,
+            parts: newParts
+          };
+
+          const existingProjects = JSON.parse(localStorage.getItem("vinjo_projects") || "[]");
+          localStorage.setItem("vinjo_projects", JSON.stringify([newProject, ...existingProjects]));
+
           setTimeout(() => {
-            router.push("/projects/proj_new"); // Simulated ID
+            router.push(`/projects/${newProject.id}`);
           }, 1500);
         }
       };
@@ -96,10 +112,11 @@ export default function NewProjectPage() {
           </div>
         ) : (
           <div className="bg-white dark:bg-black p-10 rounded-3xl border border-border shadow-2xl">
-            <h2 className="text-2xl font-bold mb-8 flex items-center gap-3">
+            <h2 className="text-2xl font-bold mb-2 flex items-center gap-3">
               <Loader2 className="w-6 h-6 text-accent animate-spin" />
               Vinjo Orchestrating Assembly...
             </h2>
+            <p className="text-muted mb-8 text-sm">{projectName}</p>
 
             <div className="space-y-4">
               {parts.map((part, index) => (

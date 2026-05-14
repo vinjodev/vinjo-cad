@@ -1,39 +1,79 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { ArrowLeft, Box, Code, Layers, Save, Play, ChevronRight, FileCode } from "lucide-react";
+import { useParams, useRouter } from "next/navigation";
+import { ArrowLeft, Box, Code, Layers, Save, Play, ChevronRight, Loader2 } from "lucide-react";
 import ThreeViewer from "@/components/ThreeViewer";
 import CodeEditor from "@/components/CodeEditor";
-import { generateSCAD } from "@/lib/vinjo-engine";
 
 export default function ProjectPage() {
   const { id } = useParams();
+  const router = useRouter();
   const [activeMode, setActiveMode] = useState<"preview" | "editor" | "assembly">("preview");
   const [selectedPartIndex, setSelectedPartIndex] = useState(0);
+  const [project, setProject] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-  // Mock project data
-  const project = {
-    name: "Desk Organizer",
-    parts: [
-      { id: "p1", name: "Main Base", code: generateSCAD("Main Base") },
-      { id: "p2", name: "Phone Stand", code: generateSCAD("Phone Stand") },
-      { id: "p3", name: "Pen Holder", code: generateSCAD("Pen Holder") },
-    ]
-  };
-
-  const [parts, setParts] = useState(project.parts);
+  useEffect(() => {
+    const stored = localStorage.getItem("vinjo_projects");
+    if (stored) {
+      const projects = JSON.parse(stored);
+      const found = projects.find((p: any) => p.id === id);
+      if (found) {
+        setProject(found);
+      } else {
+        // Fallback to mock if not found in local storage
+        if (id === "proj_1") {
+           setProject({
+            name: "Desk Organizer",
+            parts: [
+              { id: "p1", name: "Main Base", code: "// Mock code" },
+              { id: "p2", name: "Phone Stand", code: "// Mock code" },
+              { id: "p3", name: "Pen Holder", code: "// Mock code" },
+            ]
+          });
+        }
+      }
+    }
+    setIsLoading(false);
+  }, [id]);
 
   const handleCodeChange = (newCode: string) => {
-    const updatedParts = [...parts];
+    if (!project) return;
+    const updatedParts = [...project.parts];
     updatedParts[selectedPartIndex].code = newCode;
-    setParts(updatedParts);
+    const updatedProject = { ...project, parts: updatedParts };
+    setProject(updatedProject);
+
+    // Save back to local storage
+    const stored = localStorage.getItem("vinjo_projects");
+    if (stored) {
+      const projects = JSON.parse(stored);
+      const updatedProjects = projects.map((p: any) => p.id === id ? updatedProject : p);
+      localStorage.setItem("vinjo_projects", JSON.stringify(updatedProjects));
+    }
   };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-screen">
+        <Loader2 className="w-8 h-8 text-accent animate-spin" />
+      </div>
+    );
+  }
+
+  if (!project) {
+    return (
+      <div className="flex flex-col items-center justify-center h-screen gap-4">
+        <h2 className="text-2xl font-bold">Project not found</h2>
+        <Link href="/dashboard" className="text-accent hover:underline">Return to Dashboard</Link>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col h-screen bg-card">
-      {/* Header */}
       <header className="h-16 border-b border-border bg-white dark:bg-black px-6 flex items-center justify-between">
         <div className="flex items-center gap-6">
           <Link href="/dashboard" className="text-muted hover:text-foreground transition-colors">
@@ -42,7 +82,7 @@ export default function ProjectPage() {
           <div className="flex items-center gap-2">
             <h1 className="text-lg font-bold">{project.name}</h1>
             <ChevronRight className="w-4 h-4 text-muted" />
-            <span className="text-sm font-medium text-muted">{parts[selectedPartIndex].name}</span>
+            <span className="text-sm font-medium text-muted">{project.parts[selectedPartIndex]?.name}</span>
           </div>
         </div>
 
@@ -59,7 +99,6 @@ export default function ProjectPage() {
       </header>
 
       <div className="flex-1 flex overflow-hidden">
-        {/* Sidebar - Parts List */}
         <aside className="w-72 border-r border-border bg-white dark:bg-black p-4 flex flex-col gap-4 overflow-y-auto">
           <div className="space-y-1">
             <p className="px-3 text-[10px] font-bold uppercase tracking-widest text-muted mb-2">Project Assembly</p>
@@ -76,7 +115,7 @@ export default function ProjectPage() {
 
           <div className="space-y-1">
             <p className="px-3 text-[10px] font-bold uppercase tracking-widest text-muted mb-2">Generated Parts</p>
-            {parts.map((part, index) => (
+            {project.parts.map((part: any, index: number) => (
               <button
                 key={part.id}
                 onClick={() => {
@@ -97,9 +136,7 @@ export default function ProjectPage() {
           </div>
         </aside>
 
-        {/* Main Workspace */}
         <main className="flex-1 flex flex-col p-6 gap-6 relative">
-          {/* Mode Switcher */}
           <div className="flex justify-center">
             <div className="flex p-1 bg-white dark:bg-zinc-900 rounded-xl border border-border shadow-sm">
               <button
@@ -124,19 +161,17 @@ export default function ProjectPage() {
           </div>
 
           <div className="flex-1 flex gap-6 min-h-0">
-            {/* 3D Viewport - Always visible or primary in preview */}
             <div className={`flex-1 transition-all duration-500 ${activeMode === "editor" ? "flex-[0.4]" : "flex-1"}`}>
               <ThreeViewer
                 assembly={activeMode === "assembly"}
-                partsCount={parts.length}
+                partsCount={project.parts.length}
               />
             </div>
 
-            {/* Code Editor - Visible in editor mode or side-by-side */}
             {activeMode === "editor" && (
               <div className="flex-1 animate-in slide-in-from-right duration-500">
                 <CodeEditor
-                  code={parts[selectedPartIndex].code}
+                  code={project.parts[selectedPartIndex]?.code || ""}
                   onSave={handleCodeChange}
                 />
               </div>

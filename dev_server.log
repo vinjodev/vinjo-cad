@@ -1,0 +1,18 @@
+
+> vinjo-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+✓ Ready in 534ms
+
+ GET / 200 in 4.1s (next.js: 3.5s, application-code: 598ms)
+ GET /auth/signin 200 in 581ms (next.js: 522ms, application-code: 60ms)
+ GET /dashboard 200 in 662ms (next.js: 590ms, application-code: 72ms)
+ GET /projects/new 200 in 1290ms (next.js: 1228ms, application-code: 62ms)
+ GET /projects/proj_new 200 in 2.8s (next.js: 2.7s, application-code: 53ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been deprecated. Using PCFShadowMap instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been deprecated. Using PCFShadowMap instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been deprecated. Using PCFShadowMap instead.

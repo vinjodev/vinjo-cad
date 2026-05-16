@@ -1,12 +1,29 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
-import { Plus, LayoutGrid, Search, Settings, LogOut, User } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Plus, LayoutGrid, Search, Settings, LogOut, User, Loader2 } from "lucide-react";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { useAuth } from "@/lib/auth-context";
 
 export default function DashboardPage() {
-  const { user, signOut } = useAuth();
+  const { user, signOut, isLoading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isLoading && !user) {
+      router.push("/auth/signin");
+    }
+  }, [user, isLoading, router]);
+
+  if (isLoading || !user) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Loader2 className="w-8 h-8 text-accent animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen bg-card">

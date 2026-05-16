@@ -5,14 +5,22 @@ import { useRouter } from "next/navigation";
 import { Send, Sparkles, Box, CheckCircle2, Loader2, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { analyzePrompt, generateSCAD, ModelPart } from "@/lib/vinjo-engine";
+import { useAuth } from "@/lib/auth-context";
 
 export default function NewProjectPage() {
+  const { user, isLoading: authLoading } = useAuth();
   const [prompt, setPrompt] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
   const [currentPartIndex, setCurrentPartIndex] = useState(-1);
   const [parts, setParts] = useState<ModelPart[]>([]);
   const [projectName, setProjectName] = useState("");
   const router = useRouter();
+
+  useEffect(() => {
+    if (!authLoading && !user) {
+      router.push("/auth/signin");
+    }
+  }, [user, authLoading, router]);
 
   const handleCreate = async () => {
     if (!prompt.trim()) return;
@@ -35,25 +43,19 @@ export default function NewProjectPage() {
   useEffect(() => {
     if (currentPartIndex >= 0 && currentPartIndex < parts.length) {
       const generateNextPart = async () => {
-        // Update status to Generating
         const newParts = [...parts];
         newParts[currentPartIndex].status = "Generating";
         setParts(newParts);
 
-        // Actual AI generation
         const code = await generateSCAD(newParts[currentPartIndex].name, prompt);
 
-        // Mark as Ready
         newParts[currentPartIndex].status = "Ready";
         newParts[currentPartIndex].code = code;
         setParts(newParts);
 
-        // Move to next part
         if (currentPartIndex + 1 < parts.length) {
           setCurrentPartIndex(currentPartIndex + 1);
         } else {
-          // Finished all parts
-          // Save project to local storage (mock database)
           const newProject = {
             id: `proj_${Date.now()}`,
             name: projectName,
@@ -76,6 +78,14 @@ export default function NewProjectPage() {
       generateNextPart();
     }
   }, [currentPartIndex]);
+
+  if (authLoading || !user) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Loader2 className="w-8 h-8 text-accent animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-card flex flex-col items-center justify-center p-6">

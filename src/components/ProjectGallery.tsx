@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Box, Clock, CheckCircle, ArrowUpRight, Trash2, Loader2 } from "lucide-react";
+import { Box, Clock, CheckCircle, ArrowUpRight, Trash2, Loader2, Plus } from "lucide-react";
 
 export type ProjectStatus = "In Progress" | "Ready for Review" | "Completed";
 
@@ -15,33 +15,6 @@ export interface Project {
   modelCount: number;
 }
 
-const initialMockProjects: Project[] = [
-  {
-    id: "proj_1",
-    name: "Desk Organizer",
-    description: "Three slots and a phone stand assembly.",
-    status: "Ready for Review",
-    updatedAt: "2 hours ago",
-    modelCount: 4,
-  },
-  {
-    id: "proj_2",
-    name: "Mechanical Keyboard Case",
-    description: "65% layout case with adjustable tilt.",
-    status: "In Progress",
-    updatedAt: "5 hours ago",
-    modelCount: 2,
-  },
-  {
-    id: "proj_3",
-    name: "Water Pump Housing",
-    description: "Industrial pump components with assembly check.",
-    status: "Completed",
-    updatedAt: "1 day ago",
-    modelCount: 8,
-  },
-];
-
 export function ProjectGallery() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -50,9 +23,6 @@ export function ProjectGallery() {
     const stored = localStorage.getItem("vinjo_projects");
     if (stored) {
       setProjects(JSON.parse(stored));
-    } else {
-      setProjects(initialMockProjects);
-      localStorage.setItem("vinjo_projects", JSON.stringify(initialMockProjects));
     }
     setIsLoading(false);
   }, []);
@@ -78,15 +48,18 @@ export function ProjectGallery() {
 
   if (projects.length === 0) {
     return (
-      <div className="text-center py-20 border-2 border-dashed border-border rounded-3xl">
-        <Box className="w-12 h-12 text-muted mx-auto mb-4" />
-        <h3 className="text-xl font-bold mb-2">No projects yet</h3>
-        <p className="text-muted mb-8">Start by creating your first AI-generated CAD project.</p>
+      <div className="text-center py-20 border-2 border-dashed border-border rounded-3xl bg-white/50 dark:bg-black/50">
+        <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+          <Box className="w-8 h-8 text-accent" />
+        </div>
+        <h3 className="text-2xl font-bold mb-2">No projects yet</h3>
+        <p className="text-muted mb-8 max-w-sm mx-auto">Start by creating your first AI-generated CAD project. Describe what you want to build and Vinjo will do the rest.</p>
         <Link
           href="/projects/new"
-          className="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-6 py-3 rounded-xl font-bold hover:opacity-90 transition-all"
+          className="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-8 py-4 rounded-xl font-bold hover:opacity-90 transition-all shadow-lg"
         >
-          Create New Project
+          <Plus className="w-5 h-5" />
+          Create Your First Project
         </Link>
       </div>
     );

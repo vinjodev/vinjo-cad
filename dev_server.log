@@ -68,3 +68,436 @@
 [browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been deprecated. Using PCFShadowMap instead.
 [browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been deprecated. Using PCFShadowMap instead.
 ✓ Compiled in 105ms
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./src/app/projects/[id]/page.tsx:6:1
+Module not found: Can't resolve 'lucide-center'
+  [90m4 |[0m ...[36mrt[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+  [90m5 |[0m ...[36mrt[0m { useParams, useRouter } [36mfrom[0m [32m"next/navigation"[0m;
+[31m[1m>[0m [90m6 |[0m ...[36mrt[0m { [33mArrowLeft[0m, [33mBox[0m, [33mCode[0m, [33mLayers[0m, [33mSave[0m, [33mPlay[0m, [33mChevronRight[0m, [33mLoader2[0m } [36mfrom[0m [32m"lucide-cent...[0m
+  [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m ...[36mrt[0m [33mThreeViewer[0m [36mfrom[0m [32m"@/components/ThreeViewer"[0m;
+  [90m8 |[0m ...[36mrt[0m [33mCodeEditor[0m [36mfrom[0m [32m"@/components/CodeEditor"[0m;
+  [90m9 |[0m ...[36mrt[0m { useAuth } [36mfrom[0m [32m"@/lib/auth-context"[0m;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/projects/[id]/page.tsx [Client Component Browser]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/projects/[id]/page.tsx [Client Component SSR]
+    ./src/app/projects/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+✓ Compiled in 119ms

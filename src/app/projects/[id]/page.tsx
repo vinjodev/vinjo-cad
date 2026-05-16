@@ -6,14 +6,22 @@ import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Box, Code, Layers, Save, Play, ChevronRight, Loader2 } from "lucide-react";
 import ThreeViewer from "@/components/ThreeViewer";
 import CodeEditor from "@/components/CodeEditor";
+import { useAuth } from "@/lib/auth-context";
 
 export default function ProjectPage() {
   const { id } = useParams();
   const router = useRouter();
+  const { user, isLoading: authLoading } = useAuth();
   const [activeMode, setActiveMode] = useState<"preview" | "editor" | "assembly">("preview");
   const [selectedPartIndex, setSelectedPartIndex] = useState(0);
   const [project, setProject] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    if (!authLoading && !user) {
+      router.push("/auth/signin");
+    }
+  }, [user, authLoading, router]);
 
   useEffect(() => {
     const stored = localStorage.getItem("vinjo_projects");
@@ -22,18 +30,6 @@ export default function ProjectPage() {
       const found = projects.find((p: any) => p.id === id);
       if (found) {
         setProject(found);
-      } else {
-        // Fallback to mock if not found in local storage
-        if (id === "proj_1") {
-           setProject({
-            name: "Desk Organizer",
-            parts: [
-              { id: "p1", name: "Main Base", code: "// Mock code" },
-              { id: "p2", name: "Phone Stand", code: "// Mock code" },
-              { id: "p3", name: "Pen Holder", code: "// Mock code" },
-            ]
-          });
-        }
       }
     }
     setIsLoading(false);
@@ -46,7 +42,6 @@ export default function ProjectPage() {
     const updatedProject = { ...project, parts: updatedParts };
     setProject(updatedProject);
 
-    // Save back to local storage
     const stored = localStorage.getItem("vinjo_projects");
     if (stored) {
       const projects = JSON.parse(stored);
@@ -55,13 +50,15 @@ export default function ProjectPage() {
     }
   };
 
-  if (isLoading) {
+  if (authLoading || isLoading) {
     return (
       <div className="flex items-center justify-center h-screen">
         <Loader2 className="w-8 h-8 text-accent animate-spin" />
       </div>
     );
   }
+
+  if (!user) return null;
 
   if (!project) {
     return (
